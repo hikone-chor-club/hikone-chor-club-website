@@ -1,0 +1,131 @@
+{{- $css := false -}}
+{{- if . -}}
+    {{- $css = partial "head/stylesheet-compile.html" . -}}
+{{- else -}}
+    {{- $css = partialCached "head/stylesheet-compile.html" dict -}}
+{{- end -}}
+
+{{- if $css -}}
+    {{- $absoluteURL := site.Params.main.canonifyAssetsURLs | default false -}}
+    {{- if not hugo.IsProduction -}}
+        <link rel="stylesheet" href="{{ if $absoluteURL }}{{ $css.Permalink }}{{ else }}{{ $css.RelPermalink }}{{ end }}">
+    {{- else -}}
+        {{- $purge := false -}}
+        {{- if site.Params.style.purge -}}
+            {{- if os.FileExists "config/postcss.config.js" -}}
+                {{- $purge = true -}}
+            {{- else -}}
+                {{- partial "utilities/LogWarn.html" (dict
+                    "partial" "head/stylesheet.html"
+                    "warnid"  "warn-purge-postcss"
+                    "msg"     "style.purge is enabled but config/postcss.config.js is missing; serving unpurged CSS. Add a PostCSS config or set style.purge to false."
+                ) -}}
+            {{- end -}}
+        {{- end -}}
+
+        {{- /* Render the link element before Hugo collects build stats. Only its URL and
+               integrity depend on the final CSS. Each site and target has its own cache key. */ -}}
+        {{- $args := . | default dict -}}
+        {{- $identity := slice site.Language.Lang site.BaseURL ($args.source | default "") ($args.target | default "") -}}
+        {{- $key := printf "stylesheet:%s" ($identity | jsonify) -}}
+        {{- $deferred := dict "key" $key "data" (dict "key" $key "css" $css "purge" $purge "absoluteURL" $absoluteURL) -}}
+        <link rel="stylesheet"
+            href="{{ with (templates.Defer $deferred) }}
+                {{- $asset := partialCached "head/stylesheet-finalize.html" . .key -}}
+                {{- if .absoluteURL }}{{ $asset.Permalink }}{{ else }}{{ $asset.RelPermalink }}{{ end -}}
+            {{ end }}"
+            integrity="{{ with (templates.Defer $deferred) }}
+                {{- $asset := partialCached "head/stylesheet-finalize.html" . .key -}}
+                {{- $asset.Data.Integrity -}}
+            {{ end }}"
+            crossorigin="anonymous">
+    {{- end -}}
+{{- end -}}
+
+<style>
+  [data-bs-theme="light"] {
+    --bs-body-bg: #F9F5EB !important;
+    --bs-body-bg-rgb: 249, 245, 235 !important;
+    --bs-body-color: #2B2523 !important;
+    --bs-tertiary-bg: #F2ECE0 !important;
+  }
+  [data-bs-theme="light"] body,
+  [data-bs-theme="light"] main,
+  [data-bs-theme="light"] footer,
+  [data-bs-theme="light"] .bg-body {
+    background-color: #F9F5EB !important;
+  }
+  [data-bs-theme="light"] header,
+  [data-bs-theme="light"] nav.navbar,
+  [data-bs-theme="light"] .navbar.bg-body {
+    background-color: #F3EDE0 !important;
+    border-bottom: 1px solid rgba(166, 36, 38, 0.18) !important;
+  }
+  [data-bs-theme="dark"] {
+    --bs-body-bg: #1E1A18 !important;
+    --bs-body-bg-rgb: 30, 26, 24 !important;
+    --bs-body-color: #F2ECE1 !important;
+    --bs-tertiary-bg: #2A2421 !important;
+  }
+  [data-bs-theme="dark"] body,
+  [data-bs-theme="dark"] main,
+  [data-bs-theme="dark"] footer,
+  [data-bs-theme="dark"] .bg-body {
+    background-color: #1E1A18 !important;
+  }
+  [data-bs-theme="dark"] header,
+  [data-bs-theme="dark"] nav.navbar,
+  [data-bs-theme="dark"] .navbar.bg-body {
+    background-color: #26211E !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+  body, h1, h2, h3, h4, h5, h6,
+  .display-1, .display-2, .display-3, .display-4, .display-5, .display-6,
+  .navbar, .btn {
+    font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", serif !important;
+  }
+</style>
+
+<style>
+  [data-bs-theme="light"] {
+    --bs-body-bg: #F9F5EB !important;
+    --bs-body-bg-rgb: 249, 245, 235 !important;
+    --bs-body-color: #2B2523 !important;
+    --bs-tertiary-bg: #F2ECE0 !important;
+  }
+  [data-bs-theme="light"] body,
+  [data-bs-theme="light"] main,
+  [data-bs-theme="light"] footer,
+  [data-bs-theme="light"] .bg-body {
+    background-color: #F9F5EB !important;
+  }
+  [data-bs-theme="light"] header,
+  [data-bs-theme="light"] nav.navbar,
+  [data-bs-theme="light"] .navbar.bg-body {
+    background-color: #F3EDE0 !important;
+    border-bottom: 1px solid rgba(166, 36, 38, 0.18) !important;
+  }
+  [data-bs-theme="dark"] {
+    --bs-body-bg: #1E1A18 !important;
+    --bs-body-bg-rgb: 30, 26, 24 !important;
+    --bs-body-color: #F2ECE1 !important;
+    --bs-tertiary-bg: #2A2421 !important;
+  }
+  [data-bs-theme="dark"] body,
+  [data-bs-theme="dark"] main,
+  [data-bs-theme="dark"] footer,
+  [data-bs-theme="dark"] .bg-body {
+    background-color: #1E1A18 !important;
+  }
+  [data-bs-theme="dark"] header,
+  [data-bs-theme="dark"] nav.navbar,
+  [data-bs-theme="dark"] .navbar.bg-body {
+    background-color: #26211E !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+  body, h1, h2, h3, h4, h5, h6,
+  .display-1, .display-2, .display-3, .display-4, .display-5, .display-6,
+  .navbar, .btn {
+    font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", serif !important;
+  }
+</style>

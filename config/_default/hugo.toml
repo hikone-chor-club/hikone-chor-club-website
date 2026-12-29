@@ -1,10 +1,10 @@
-title = "Hinode"
-copyright = "Copyright © 2022 - 2026 Hinode Team."
+title = "ひこね合唱倶楽部"
+copyright = "Copyright © 2022 - 2026 Hikone choir club."
 enableGitInfo = true
 
 # additional settings
-baseURL = "https://example.com/"
-canonifyURLs = false
+baseURL = "https://localhost:1313/"
+canonifyURLs = true
 enableEmoji = true
 enableRobotsTXT = true
 enableInlineShortcodes = true
@@ -16,8 +16,8 @@ ignoreErrors = ["error-remote-getjson"]
 
 timeout = "180s"
 
-locale = "en-us"
-defaultContentLanguage = "en"
+locale = "ja-jp"
+defaultContentLanguage = "ja"
 defaultContentLanguageInSubdir = false
 
 [outputFormats]

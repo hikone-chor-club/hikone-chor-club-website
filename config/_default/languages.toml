@@ -1,11 +1,11 @@
-[en]
-    label = "English"
+[ja]
+    label = "日本語"
     contentDir = "content"
     weight = 1
-    [en.params.head]
-        tagline = "A Hugo Theme"
-    [en.params.social]
-        title = "Follow me"
-        caption = "I work on everything coding and tweet developer memes"
-    [en.params.footer]
+    [ja.params.head]
+        tagline = "滋賀県彦根市を中心に活動する合唱団"
+    [ja.params.social]
+        title = "公式SNS"
+        caption = "練習風景や演奏会のお知らせを発信しています"
+    [ja.params.footer]
         # license = "Licensed under Creative Commons (<a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' class='link-secondary' target='_blank' rel='noopener noreferrer'>CC BY-NC-SA 4.0</a>)."

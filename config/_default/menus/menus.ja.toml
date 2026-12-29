@@ -1,0 +1,40 @@
+[[main]]
+  name = "ホーム"
+  url = "/"
+  weight = 10
+
+[[main]]
+  name = "団について"
+  pageRef = "/about/"
+  weight = 20
+
+[[main]]
+  name = "演奏会情報"
+  pageRef = "/concerts/"
+  weight = 30
+
+[[main]]
+  name = "団員募集"
+  pageRef = "/join/"
+  weight = 40
+
+[[footer]]
+  name = "団について"
+  pageRef = "/about/"
+  weight = 10
+
+[[footer]]
+  name = "演奏会情報"
+  pageRef = "/concerts/"
+  weight = 20
+
+[[footer]]
+  name = "団員募集"
+  pageRef = "/join/"
+  weight = 30
+
+[[social]]
+  name = "Instagram"
+  pre = "fab instagram"
+  url = "https://instagram.com/hikone_chor_club/"
+  weight = 10

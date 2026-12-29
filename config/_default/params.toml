@@ -32,7 +32,7 @@
 
 [navigation]
     anchor = true
-    logo = "/img/logo_icon.svg"
+    logo = "/img/logo.jpg"
     color = "body"
     fixed = true
     offset = "5.5rem"
@@ -89,19 +89,20 @@
     sizes = [16, 32, 48]
 
 [style]
-    primary = "#d43900"
-    secondary = "#6c757d"
-    success = "#198754"
-    info = "#0dcaf0"
-    warning = "#ffc107"
-    danger = "#dc3545"
-    light = "#f8f9fa"
-    dark = "#212529"
+    primary = "#A62426"    # ロゴの深い臙脂色
+    secondary = "#8C7355"  # アンティークゴールド（赤を引き立てるアクセント色）
+    success = "#2E7D32"
+    info = "#0288D1"
+    warning = "#ED6C02"
+    danger = "#D32F2F"
+    light = "#F7F3EB"      # 温かみのあるアイボリー（セクション背景）
+    dark = "#2B2523"       # 少し赤みを含んだ濃い墨色（テキスト・フッター）
     themeOpacity = "10"
     darkModeShade = "20%"
     darkModeTint = "40%"
-    themeFont = "Inter"
-    # themeFontPath = "https://fonts.googleapis.com/css2?family=Inter:wght@200;300;600&display=swap" # external path
+    themeFont = "Noto Serif JP"
+    #themeFontPath = "https://fonts.googleapis.com"
+    #themeFontPath = "https://fonts.googleapis.com/css2?family=Inter:wght@200;300;600&display=swap" # external path
     themeFontPath = "/fonts" # local path
     fontSizeBase = "1rem"
 
@@ -119,16 +120,16 @@
         linkedin = "https://www.linkedin.com/in/markdumay/"
         github = "https://github.com/markdumay"
     [schema.logo]
-        url = "img/logo512x512.png"
+        url = "img/logo.jpg"
         width = 512
         height = 512
     [schema.image]
-        url = "img/logo1280x640.png"
+        url = "img/logo.jpg"
         width = 1280
         height = 640
 
 [opengraph]
-    images = ["logo.png"]
+    images = ["img/logo.jpg"]
     # locale = "en_US" # defaults to the locale of the current site language
 
 [links]
