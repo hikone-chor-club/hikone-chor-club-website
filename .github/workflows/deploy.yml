@@ -50,10 +50,12 @@ jobs:
 
       - name: Install Dart Sass 1.x binary
         run: |
-          curl -LJO https://github.com{DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz
-          tar -xf dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz
+          HOST="github.com"
+          TARBALL="dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+          curl -LJO "https://${HOST}/sass/dart-sass/releases/download/${DART_SASS_VERSION}/${TARBALL}"
+          tar -xf "${TARBALL}"
           sudo cp -r dart-sass/* /usr/local/bin/
-          rm -rf dart-sass dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz
+          rm -rf dart-sass "${TARBALL}"
           sass --version
 
       - name: Install dependencies
