@@ -1,0 +1,8 @@
+{{- $place := .Get "place" | default (.Get 0) | default "彦根市東地区公民館" -}}
+{{- $encodedPlace := $place | urlquery -}}
+{{- $embedURL := printf "https://www.google.com/maps?q=%s&output=embed" $encodedPlace -}}
+{{- $mapURL := printf "https://www.google.com/maps/search/?api=1&query=%s" $encodedPlace -}}
+<div class="ratio ratio-16x9">
+    <iframe src="{{ $embedURL | safeURL }}" title="{{ $place }}の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+</div>
+<p><a href="{{ $mapURL }}" target="_blank" rel="noopener noreferrer">Google Mapsで大きな地図を開く</a></p>

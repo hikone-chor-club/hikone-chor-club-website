@@ -85,7 +85,7 @@
     clipboard = true
 
 [favicon]
-    logo = "img/favicon.png"
+    logo = "/img/logo.jpg"
     sizes = [16, 32, 48]
 
 [style]
@@ -105,6 +105,9 @@
     #themeFontPath = "https://fonts.googleapis.com/css2?family=Inter:wght@200;300;600&display=swap" # external path
     themeFontPath = "/fonts" # local path
     fontSizeBase = "1rem"
+
+[modules.hinode.csp]
+    frame-src = ["www.google.com"]
 
 [schema]
     type = "Organization"

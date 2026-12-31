@@ -17,10 +17,10 @@
   ],
   "scripts": {
     "prestart": "npm run -s mod:vendor",
-    "start": "hugo server --bind=0.0.0.0 --disableFastRender --printI18nWarnings",
-    "start:prod": "npm run -s prestart  && hugo server --bind=0.0.0.0 --disableFastRender --printI18nWarnings -e production",
+    "start": "node scripts/run-hugo.cjs server --bind=0.0.0.0 --disableFastRender --printI18nWarnings",
+    "start:prod": "npm run -s prestart && node scripts/run-hugo.cjs server --bind=0.0.0.0 --disableFastRender --printI18nWarnings -e production",
     "prebuild": "npm run clean:public && npm run -s mod:vendor",
-    "build": "hugo --gc --minify",
+    "build": "node scripts/run-hugo.cjs --gc --minify",
     "build:cache": "npm run -s prebuild && hugo config | grep cachedir && hugo --gc --minify -e ci",
     "build:debug": "hugo -e debug --debug",
     "build:headers": "npm run build:headers:dev && npm run build:headers:prod",
@@ -46,6 +46,10 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/gethinode/template.git"
+  },
+  "engines": {
+    "node": "24.12.0",
+    "npm": "11.6.2"
   },
   "author": "",
   "license": "MIT",
@@ -74,6 +78,7 @@
     "netlify-plugin-hugo-cache-resources": "^0.2.1",
     "npm-run-all": "^4.1.5",
     "replace-in-files-cli": "^4.0.0",
+    "sass-embedded": "^1.98.0",
     "shx": "^0.4.0",
     "stylelint": "^17.16.0",
     "stylelint-config-standard-scss": "^17.0.0"
