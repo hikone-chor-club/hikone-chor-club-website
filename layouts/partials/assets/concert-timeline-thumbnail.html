@@ -17,7 +17,7 @@
 	{{- end -}}
 {{- else if and (not $thumbnail) (partial "assets/helpers/is-http-url.html" $url) -}}
 	{{- $request := try (resources.GetRemote $url (dict
-		"headers" (dict "User-Agent" "HikoneChorClub/1.0 (+https://github.com/ta-ichihashi/hikone-chor-club)" "Accept" "text/html")
+		"headers" (dict "User-Agent" "HikoneChorClub/1.0 (+https://github.com/hikone-chor-club/hikone-chor-club-website)" "Accept" "text/html")
 		"timeout" "15s"
 	)) -}}
 	{{- with $request -}}

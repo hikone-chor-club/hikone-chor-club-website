@@ -12,7 +12,7 @@ permissions:
 jobs:
   review-dependabot-pr:
     runs-on: ubuntu-latest
-    if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'ta-ichihashi/hikone-chor-club' }}
+    if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'hikone-chor-club/hikone-chor-club-website' }}
     steps:
       - name: Dependabot metadata
         id: metadata

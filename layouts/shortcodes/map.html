@@ -27,7 +27,7 @@
 
 {{- if and (not $error) $place -}}
     {{- $endpoint := site.Params.geocoding.endpoint | default "https://nominatim.openstreetmap.org/search" -}}
-    {{- $userAgent := site.Params.geocoding.userAgent | default "HikoneChorClub/1.0 (+https://github.com/ta-ichihashi/hikone-chor-club)" -}}
+    {{- $userAgent := site.Params.geocoding.userAgent | default "HikoneChorClub/1.0 (+https://github.com/hikone-chor-club/hikone-chor-club-website)" -}}
     {{- $aliases := site.Params.geocoding.aliases | default dict -}}
     {{- $searchTerm := index $aliases $place | default $place -}}
     {{- $url := printf "%s?format=jsonv2&limit=1&q=%s" $endpoint ($searchTerm | urlquery) -}}

@@ -137,7 +137,7 @@
 
 [geocoding]
     endpoint = "https://nominatim.openstreetmap.org/search"
-    userAgent = "HikoneChorClub/1.0 (+https://github.com/ta-ichihashi/hikone-chor-club)"
+    userAgent = "HikoneChorClub/1.0 (+https://github.com/hikone-chor-club/hikone-chor-club-website)"
     [geocoding.aliases]
         # OpenStreetMap currently indexes this venue with this spelling.
         "彦根市東地区公民館" = "東地区公民かん 彦根市"
