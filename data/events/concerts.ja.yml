@@ -27,7 +27,7 @@
   icon: fas users
   date: 2027-03-28
   color: success
-  url: /concert/2027-nagahama-ekimachi/
+  url: /concerts/2027-nagahama-ekimachi/
   location:
     name: 長浜えきまちテラス
     query: 滋賀県長浜市北船町3-24
@@ -38,7 +38,7 @@
   icon: fas music
   date: 2026-12-20
   color: success
-  url: /concert/tezukuri-daiku-2026/
+  url: /concerts/tezukuri-daiku-2026/
   thumbnail: /img/concerts/tezukuri-daiku-2026.jpg
   thumbnailFit: cover
   thumbnailPosition: "top"
@@ -53,7 +53,7 @@
   icon: fas music
   date: 2026-11-01
   color: success
-  url: /concert/2026-higashi-cultural-festival/
+  url: /concerts/2026-higashi-cultural-festival/
 
 - title: 彦根市秋の市民音楽祭
   icon: fas music
@@ -65,6 +65,6 @@
   icon: fas music
   date: 2026-09-27
   color: success
-  url: /concert/2026-flat-concert/
+  url: /concerts/2026-flat-concert/
   thumbnailFit: cover
   thumbnailPosition: "top"

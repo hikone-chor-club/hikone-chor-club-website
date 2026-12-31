@@ -3,6 +3,8 @@ title: ひこね発 ! 手作り第九演奏会
 description: 2026年12月20日に開催された「ひこね発 ! 手作り第九演奏会」に、ひこね合唱倶楽部から4名が参加しました。
 date: 2026-12-20
 layout: single
+aliases:
+  - /concert/tezukuri-daiku-2026/
 thumbnail:
   url: https://www.bunpla.jp/src/2026/10/746aec886d5fd0762c8ed7eb681d3e23.jpg
   fit: contain
