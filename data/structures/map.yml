@@ -1,0 +1,18 @@
+icon: map
+example: |
+  {{< map place="彦根市東地区公民館" >}}
+comment: >-
+  Use the map shortcode to show an interactive Leaflet map. Provide either a
+  place to geocode at build time or coordinates directly.
+arguments:
+  id:
+  class:
+    default: ratio ratio-16x9 w-100 mx-auto
+  place:
+    type: string
+  lat:
+  long:
+  zoom:
+  popup:
+  popup-lat:
+  popup-long:

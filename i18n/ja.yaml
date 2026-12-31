@@ -188,6 +188,12 @@
 - id: image
   translation: image
 
+# Map
+- id: mapZoomHint
+  translation: "地図の拡大・縮小には {{ . }} + スクロールを使ってください"
+- id: mapDragHint
+  translation: "地図の移動には2本指で操作してください"
+
 # Nav & Tab
 - id: clickToExpand
   translation: "Click to expand"

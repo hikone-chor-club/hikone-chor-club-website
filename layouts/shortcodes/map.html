@@ -1,0 +1,85 @@
+{{- $result := partial "utilities/Args.html" (dict "structure" "map" "args" .Params "named" .IsNamedParams "group" "shortcode" "strict" false) -}}
+{{- $args := $result.args -}}
+{{- $error := $result.err -}}
+{{- $place := $args.place | default "" | strings.TrimSpace -}}
+{{- $lat := $args.lat -}}
+{{- $long := $args.long -}}
+{{- $zoom := $args.zoom -}}
+{{- $popup := $args.popup -}}
+{{- $popupLat := $args.popupLat -}}
+{{- $popupLong := $args.popupLong -}}
+
+{{- if or $result.err $result.warnmsg -}}
+    {{- partial (cond $result.err "utilities/LogErr.html" "utilities/LogWarn.html") (dict
+        "partial" "shortcodes/map.html"
+        "warnid" "warn-invalid-arguments"
+        "msg" "Invalid arguments"
+        "details" ($result.errmsg | append $result.warnmsg)
+        "file" .Page.File
+        "position" .Position
+    ) -}}
+{{- end -}}
+
+{{- if and $place (or (isset .Params "lat") (isset .Params "long")) -}}
+    {{- errorf "shortcodes/map.html: use either place or lat/long, not both (%s)" $place -}}
+    {{- $error = true -}}
+{{- end -}}
+
+{{- if and (not $error) $place -}}
+    {{- $endpoint := site.Params.geocoding.endpoint | default "https://nominatim.openstreetmap.org/search" -}}
+    {{- $userAgent := site.Params.geocoding.userAgent | default "HikoneChorClub/1.0 (+https://github.com/ta-ichihashi/hikone-chor-club)" -}}
+    {{- $aliases := site.Params.geocoding.aliases | default dict -}}
+    {{- $searchTerm := index $aliases $place | default $place -}}
+    {{- $url := printf "%s?format=jsonv2&limit=1&q=%s" $endpoint ($searchTerm | urlquery) -}}
+    {{- $request := try (resources.GetRemote $url (dict
+        "headers" (dict "User-Agent" $userAgent "Accept" "application/json")
+        "timeout" "15s"
+    )) -}}
+    {{- with $request -}}
+        {{- with .Err -}}
+            {{- errorf "shortcodes/map.html: geocoding place %q failed: %s" $place . -}}
+            {{- $error = true -}}
+        {{- else with .Value -}}
+            {{- $locations := . | transform.Unmarshal (dict "format" "json") -}}
+            {{- if not (reflect.IsSlice $locations) -}}
+                {{- errorf "shortcodes/map.html: geocoder returned an invalid response for %q" $place -}}
+                {{- $error = true -}}
+            {{- else if eq (len $locations) 0 -}}
+                {{- errorf "shortcodes/map.html: geocoder found no result for %q" $place -}}
+                {{- $error = true -}}
+            {{- else -}}
+                {{- $location := index $locations 0 -}}
+                {{- $lat = index $location "lat" -}}
+                {{- $long = index $location "lon" -}}
+                {{- $popup = $popup | default $place -}}
+                {{- $popupLat = $popupLat | default $lat -}}
+                {{- $popupLong = $popupLong | default $long -}}
+                {{- if not (isset $.Params "zoom") -}}
+                    {{- $zoom = 16 -}}
+                {{- end -}}
+            {{- end -}}
+        {{- else -}}
+            {{- errorf "shortcodes/map.html: geocoder returned no response for %q" $place -}}
+            {{- $error = true -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+
+{{- if not $error -}}
+    {{- $id := $args.id | default (partial "utilities/UniqueID.html" (dict "prefix" "leaflet-map")) -}}
+    {{- partial "utilities/AddModule.html" (dict "page" .Page "module" "leaflet") -}}
+    <div id="{{ $id }}" class="leaflet-map {{ $args.class }}"
+        data-leaflet-hint-zoom="{{ T "mapZoomHint" "{modifier}" }}"
+        data-leaflet-hint-drag="{{ T "mapDragHint" }}"
+        {{ with $lat }}data-leaflet-view-lat="{{ . }}"{{ end }}
+        {{ with $long }}data-leaflet-view-long="{{ . }}"{{ end }}
+        {{ with $zoom }}data-leaflet-view-zoom="{{ . }}"{{ end }}
+        {{ with $popup }}data-leaflet-popup-caption="{{ . }}"{{ end }}
+        {{ with $popupLat }}data-leaflet-popup-lat="{{ . }}"{{ end }}
+        {{ with $popupLong }}data-leaflet-popup-long="{{ . }}"{{ end }}>
+    </div>
+    {{- with $place }}
+        {{- $mapsURL := printf "https://www.google.com/maps/search/?api=1&query=%s" (. | urlquery) -}}
+        <p><a href="{{ $mapsURL }}" target="_blank" rel="noopener noreferrer">Google Mapsで場所を確認する</a></p>
+    {{- end -}}
+{{- end -}}

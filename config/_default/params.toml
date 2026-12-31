@@ -134,3 +134,10 @@
 
 [links]
     hinode = "https://gethinode.com"
+
+[geocoding]
+    endpoint = "https://nominatim.openstreetmap.org/search"
+    userAgent = "HikoneChorClub/1.0 (+https://github.com/ta-ichihashi/hikone-chor-club)"
+    [geocoding.aliases]
+        # OpenStreetMap currently indexes this venue with this spelling.
+        "彦根市東地区公民館" = "東地区公民かん 彦根市"
