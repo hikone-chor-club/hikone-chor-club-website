@@ -106,9 +106,6 @@
     themeFontPath = "/fonts" # local path
     fontSizeBase = "1rem"
 
-[modules.hinode.csp]
-    frame-src = ["www.google.com"]
-
 [schema]
     type = "Organization"
     name = "Hinode"
