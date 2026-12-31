@@ -1,0 +1,12 @@
+{{- $ratio := "" -}}
+{{- if reflect.IsMap .Params.thumbnail -}}
+	{{- $ratio = .Params.thumbnail.ratio -}}
+	{{- if eq .Params.thumbnail.fit "contain" -}}
+		{{- $ratio = "auto" -}}
+	{{- else if and .Params.thumbnail.fit (ne .Params.thumbnail.fit "cover") -}}
+		{{- errorf "body.html: thumbnail.fit must be cover or contain, got %q" .Params.thumbnail.fit -}}
+	{{- end -}}
+{{- end -}}
+{{- partial "page/thumbnail.html" (dict "page" . "wrapper" "mb-5" "ratio" $ratio) -}}
+
+{{ .Content }}
