@@ -59,6 +59,12 @@
   icon: fas music
   date: 2026-10-25
   color: success
+  url: https://www.instagram.com/hikone_chor_club/reel/Dez8FgkzwOx/
+  location:
+    name: ひこね市文化プラザ メッセ棟1階
+    query: 滋賀県彦根市野瀬町187-4
+  startTime: "11:40"
+  content: ロビーコンサートに出演（11:40〜12:40）。曲目：「COSMOS」「一番はじめは」「あんたがたどこさ」「未来へ」。13:00からグランドホールで市民音楽祭、ロビーでマルシェも開催。
 
 
 - title: ふらっとコンサート
@@ -66,5 +72,10 @@
   date: 2026-09-27
   color: success
   url: /concerts/2026-flat-concert/
+  location:
+    name: 旧滋賀銀行彦根支店（彦根銀座商店街内）
+    query: 旧滋賀銀行彦根支店
+  doorsTime: "13:00"
+  startTime: "13:30"
   thumbnailFit: cover
   thumbnailPosition: "top"

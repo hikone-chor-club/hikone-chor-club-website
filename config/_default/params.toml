@@ -141,3 +141,8 @@
     [geocoding.aliases]
         # OpenStreetMap currently indexes this venue with this spelling.
         "彦根市東地区公民館" = "東地区公民かん 彦根市"
+
+[modules.concert-timeline-thumbnail]
+    integration = "core"
+    state = "defer"
+    disableTemplate = true

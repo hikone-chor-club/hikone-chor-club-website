@@ -24,7 +24,7 @@
 		<div class="timeline-description-text-{{ .direction }} p-3 w-100">
 			<div class="row g-3 w-100">
 				{{ with $thumbnail }}
-					<div class="col-12 col-md-4">
+					<div class="col-12 col-md-4" data-concert-timeline-thumbnail>
 						{{ if $url }}<a href="{{ $url }}" aria-label="{{ $item.title }}">{{ end }}
 						<div class="ratio ratio-16x9 bg-body-secondary rounded">
 							<img src="{{ . }}" alt="{{ $item.title }}" class="w-100 h-100 object-fit-{{ $thumbnailFit }} rounded" style="object-position: {{ $thumbnailPosition }};" loading="lazy">
@@ -32,7 +32,7 @@
 						{{ if $url }}</a>{{ end }}
 					</div>
 				{{ end }}
-				<div class="{{ if $thumbnail }}col-12 col-md-8{{ else }}col-12{{ end }}">
+				<div class="{{ if $thumbnail }}col-12 col-md-8{{ else }}col-12{{ end }}" data-concert-timeline-content>
 					<div>
 						{{ if $url }}
 							<a class="fs-5 fw-bold text-uppercase link-{{ $color }} text-break align-middle" href="{{ $url }}">{{ $item.title }}</a>
