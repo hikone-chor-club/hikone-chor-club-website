@@ -1,0 +1,53 @@
+{{ $page := .page }}
+{{ $data := partial "utilities/GetI18nData.html" (dict "page" $page "data" .data) }}
+{{ if not (reflect.IsSlice $data) }}
+	{{ errorf "assets/concert-timeline.html: invalid timeline data %q" .data }}
+{{ else }}
+	{{ $background := partial "utilities/GetBackgroundStyle.html" (dict "background" .background) }}
+	{{ $title := "" }}
+	{{ with .heading }}
+		{{ $padding := partial "utilities/GetPadding.html" }}
+		{{ $arrangement := or (index site.Params "style" "title" "arrangement") "above" }}
+		{{ $title = partial "assets/section-title.html" (dict
+			"page" $page
+			"heading" .
+			"arrangement" $arrangement
+			"justify" "start"
+			"class" (printf "pb-%d" $padding.y)
+		) }}
+	{{ end }}
+
+	{{ $title | safeHTML }}
+	{{ $items := slice }}
+	{{ range $data }}
+		{{ $url := .url | default "" }}
+		{{ if and $url (not (strings.HasPrefix $url "/")) (not (partial "assets/helpers/is-http-url.html" $url)) }}
+			{{ $url = partial "utilities/URLJoin.html" (dict "base" site.Params.docs.release "path" $url) }}
+		{{ end }}
+		{{ $thumbnail := partial "assets/concert-timeline-thumbnail.html" (dict "item" . "url" $url) }}
+		{{ $items = $items | append (merge (dict) . (dict "timelineURL" $url "timelineThumbnail" $thumbnail)) }}
+	{{ end }}
+	<div class="timeline-container container p-0 d-none d-md-block{{ with $background }} timeline-{{ . }} {{ . }}{{ end }}">
+		{{ range $index, $item := $items }}
+			<div class="row timeline timeline-{{ $item.color }} timeline-dot g-0">
+				{{ if eq (mod $index 2) 1 }}
+					{{ partial "inline/concert-timeline-panel.html" (dict "item" $item "direction" "start" "page" $page) }}
+					{{ partial "inline/concert-timeline-icon.html" (dict "page" $page "icon" $item.icon "direction" "start") }}
+				{{ else }}
+					{{ partial "inline/concert-timeline-icon.html" (dict "page" $page "icon" $item.icon "direction" "end") }}
+					{{ partial "inline/concert-timeline-panel.html" (dict "item" $item "direction" "end" "page" $page) }}
+				{{ end }}
+			</div>
+			<div class="row timeline g-0 p-3"></div>
+		{{ end }}
+	</div>
+	<div class="timeline-container container p-0 d-block d-md-none small{{ with $background }} timeline-bg-{{ . }} bg-{{ . }}{{ end }}">
+		{{ range $items }}
+			<div class="row timeline-sm timeline-{{ .color }} timeline-dot g-0">
+				{{ partial "inline/concert-timeline-icon.html" (dict "page" $page "icon" .icon "direction" "end" "col" 3 "class" "fa-2xl") }}
+				{{ partial "inline/concert-timeline-panel.html" (dict "item" . "direction" "end" "page" $page "col" 9) }}
+			</div>
+			<div class="row timeline-sm g-0 p-3"></div>
+		{{ end }}
+	</div>
+{{ end }}

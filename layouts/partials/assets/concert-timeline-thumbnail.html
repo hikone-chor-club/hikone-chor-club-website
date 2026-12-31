@@ -1,0 +1,65 @@
+{{- $item := .item -}}
+{{- $url := .url -}}
+{{- $resourcePage := .page -}}
+{{- $thumbnail := $item.thumbnail | default "" -}}
+{{- if reflect.IsMap $thumbnail -}}
+	{{- $thumbnail = $thumbnail.url -}}
+{{- end -}}
+{{- $explicitThumbnail := ne $thumbnail "" -}}
+
+{{- if and (not $thumbnail) (strings.HasPrefix $url "/") -}}
+	{{- with site.GetPage $url -}}
+		{{- $resourcePage = . -}}
+		{{- $thumbnail = .Params.thumbnail -}}
+		{{- if reflect.IsMap $thumbnail -}}
+			{{- $thumbnail = $thumbnail.url -}}
+		{{- end -}}
+	{{- end -}}
+{{- else if and (not $thumbnail) (partial "assets/helpers/is-http-url.html" $url) -}}
+	{{- $request := try (resources.GetRemote $url (dict
+		"headers" (dict "User-Agent" "HikoneChorClub/1.0 (+https://github.com/ta-ichihashi/hikone-chor-club)" "Accept" "text/html")
+		"timeout" "15s"
+	)) -}}
+	{{- with $request -}}
+		{{- with .Err -}}
+			{{- warnf "concert timeline: cannot get thumbnail metadata from %q: %s" $url . -}}
+		{{- else with .Value -}}
+			{{- $html := .Content -}}
+			{{- range findRE `(?is)<meta\b[^>]*>` $html -}}
+				{{- if and (not $thumbnail) (findRE `(?i)(property|name)\s*=\s*["'](?:og:image(?::secure_url)?|twitter:image(?::src)?)["']` .) -}}
+					{{- $matches := findRESubmatch `(?i)content\s*=\s*["']([^"']+)["']` . -}}
+					{{- with $matches -}}
+						{{- $thumbnail = index (index . 0) 1 | transform.HTMLUnescape -}}
+					{{- end -}}
+				{{- end -}}
+			{{- end -}}
+			{{- if not $thumbnail -}}
+				{{- warnf "concert timeline: no Open Graph or Twitter thumbnail found on %q" $url -}}
+			{{- end -}}
+		{{- else -}}
+			{{- warnf "concert timeline: no response while getting thumbnail metadata from %q" $url -}}
+		{{- end -}}
+	{{- end -}}
+{{- end -}}
+
+{{- if $thumbnail -}}
+	{{- if and (not $explicitThumbnail) (partial "assets/helpers/is-http-url.html" $url) (not (partial "assets/helpers/is-http-url.html" $thumbnail)) -}}
+		{{- $pageURL := urls.Parse $url -}}
+		{{- if strings.HasPrefix $thumbnail "//" -}}
+			{{- $thumbnail = printf "%s:%s" $pageURL.Scheme $thumbnail -}}
+		{{- else if strings.HasPrefix $thumbnail "/" -}}
+			{{- $thumbnail = printf "%s://%s%s" $pageURL.Scheme $pageURL.Host $thumbnail -}}
+		{{- else -}}
+			{{- $imagePath := path.Join (path.Dir $pageURL.Path) $thumbnail -}}
+			{{- $thumbnail = printf "%s://%s/%s" $pageURL.Scheme $pageURL.Host (strings.TrimPrefix "/" $imagePath) -}}
+		{{- end -}}
+	{{- else if and (not (partial "assets/helpers/is-http-url.html" $thumbnail)) (not (strings.HasPrefix $thumbnail "/")) -}}
+		{{- $image := partial "utilities/GetImage.html" (dict "url" $thumbnail "page" $resourcePage) -}}
+		{{- with $image.resource -}}
+			{{- $thumbnail = .RelPermalink -}}
+		{{- end -}}
+	{{- else if not (partial "assets/helpers/is-http-url.html" $thumbnail) -}}
+		{{- $thumbnail = relURL $thumbnail -}}
+	{{- end -}}
+{{- end -}}
+{{- return $thumbnail -}}

@@ -1,0 +1,47 @@
+{{ $error := false }}
+{{ if not site.Params.env_bookshop_live }}
+	{{ $props := dict }}
+	{{ range $k, $v := . }}{{ if not (in (slice "_page" "_embed") $k) }}{{ $props = merge $props (dict $k $v) }}{{ end }}{{ end }}
+	{{ $result := partial "utilities/Args.html" (dict "bookshop" "releases" "args" $props "strict" false) }}
+	{{ if or $result.err $result.warnmsg }}
+		{{ partial (cond $result.err "utilities/LogErr.html" "utilities/LogWarn.html") (dict
+			"partial" "component-library/components/releases/releases.hugo.html"
+			"warnid" "warn-invalid-arguments"
+			"msg" "Invalid arguments"
+			"details" ($result.errmsg | append $result.warnmsg)
+			"file" (or ._page page).File
+		)}}
+		{{ $error = $result.err }}
+	{{ end }}
+{{ end }}
+
+{{ $page := or ._page page }}
+
+{{ if not $error }}
+	{{ $raw := partial "assets/concert-timeline.html" (dict
+		"page" $page
+		"background" .background
+		"heading" .heading
+		"data" .data
+	) }}
+	{{ if $raw }}
+		{{ partial "utilities/section.html" (dict
+			"_ordinal" ._ordinal
+			"page" $page
+			"embed" ._embed
+			"component-name" "releases"
+			"id" .id
+			"raw" $raw
+			"background" .background
+			"width" .width
+			"justify" .justify
+			"wrapper" .wrapper
+			"fluid" .fluid
+			"theme" .theme
+			"cover" .cover
+			"overlay-mode" (or .overlay_mode (index . "overlay-mode"))
+			"section-class" (or .section_class (index . "section-class"))
+			"bg-class" (or .bg_class (index . "bg-class"))
+		)}}
+	{{ end }}
+{{ end }}

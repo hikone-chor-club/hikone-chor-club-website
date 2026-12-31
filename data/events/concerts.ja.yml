@@ -1,0 +1,70 @@
+# location.name is displayed; location.query accepts an address, place name, or "latitude,longitude".
+# If location.query is omitted, location.name is used for the Google Maps search.
+# url may be an internal path or external URL; its page thumbnail is shown when available.
+# External thumbnails use Open Graph/Twitter metadata; item.thumbnail can override it.
+# thumbnailFit accepts "cover" (default) or "contain" to control image cropping.
+# thumbnailPosition sets the cover crop anchor, e.g. "50% 20%" (horizontal vertical).
+# doorsTime and startTime use 24-hour HH:MM.
+- title: 2027年（令和9年） 秋の彦根市民音楽祭
+  icon: fas users
+  date: 2027-10-24
+  color: success
+  content: 合同演奏のみ出演。団紹介パネル展示ほか。
+
+- title: 2027年（令和9年） 滋賀県合唱祭
+  icon: fas users
+  date: 2027-06-13
+  color: success
+  content:
+
+- title: 2027年（令和9年） 春の彦根市民音楽祭
+  icon: fas users
+  date: 2027-05-30
+  color: success
+  content: 単独・合同合唱に出演。団紹介パネル展示ほか。
+
+- title: 長浜えきまちテラスコンサート
+  icon: fas users
+  date: 2027-03-28
+  color: success
+  url: /concert/2027-nagahama-ekimachi/
+  location:
+    name: 長浜えきまちテラス
+    query: 滋賀県長浜市北船町3-24
+  content:
+
+
+- title: ひこね発 ! 手作り第九演奏会参加
+  icon: fas music
+  date: 2026-12-20
+  color: success
+  url: /concert/tezukuri-daiku-2026/
+  thumbnail: /img/concerts/tezukuri-daiku-2026.jpg
+  thumbnailFit: cover
+  thumbnailPosition: "top"
+  location:
+    name: ひこね市文化プラザグランドホール
+    query: 滋賀県彦根市野瀬町187-4
+  doorsTime: "13:30"
+  startTime: "14:00"
+  content: 4名のメンバーが参加。主な曲目：ベートーヴェン交響曲第9番「合唱付き」、フンパーティング作曲「ヘンゼルとグレーテル」ほか。
+
+- title: 彦根市東地区公民館文化祭
+  icon: fas music
+  date: 2026-11-01
+  color: success
+  url: /concert/2026-higashi-cultural-festival/
+
+- title: 彦根市秋の市民音楽祭
+  icon: fas music
+  date: 2026-10-25
+  color: success
+
+
+- title: ふらっとコンサート
+  icon: fas music
+  date: 2026-09-27
+  color: success
+  url: /concert/2026-flat-concert/
+  thumbnailFit: cover
+  thumbnailPosition: "top"
