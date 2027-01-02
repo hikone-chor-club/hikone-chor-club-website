@@ -40,7 +40,7 @@ jobs:
     - name: Create Pull Request
       uses: gethinode/create-pull-request@v8
       with:
-        token: ${{ secrets.HUGO_MOD_PR }}
+        token: ${{ secrets.HUGO_MOD_PR || secrets.GITHUB_TOKEN }}
         commit-message: 'fix: update Hugo module dependencies'
         committer: GitHub <noreply@github.com>
         branch: hugo-mod-dependencies
